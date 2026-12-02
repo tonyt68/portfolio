@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use AI safely to build · PhalanxAI Security</title>
+<meta name="description" content="AI coding tools your team can trust: guardrails in every repo, security review before every merge, and your code goes only to the AI services you approve.">
+<meta property="og:title" content="Use AI safely to build · PhalanxAI Security">
+<meta property="og:description" content="AI coding tools your team can trust: guardrails in every repo, security review before every merge, and your code goes only to the AI services you approve.">
+<meta property="og:image" content="https://phalanxaisec.com/TonyAI.png">
+<meta property="og:url" content="https://phalanxaisec.com/ai-in-sdlc.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://phalanxaisec.com/TonyAI.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-shield-32.png">
+<link rel="apple-touch-icon" href="favicon-shield-180.png">
+<style>
+ :root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--gold:#c8a030;--gold-soft:#d9c9a8;--text:#e6edf3;--muted:#8b949e}
+ *{box-sizing:border-box} html{background:#0d1117}
+ body{margin:0;min-height:100vh;background:radial-gradient(1200px 500px at 70% -10%,#1a2030 0%,var(--bg) 60%) no-repeat;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+ .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+ header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+ .brand{display:flex;align-items:center;gap:12px;text-decoration:none} .brand img.shield{height:52px} .brand img.word{height:28px}
+ nav{display:flex;align-items:center;gap:26px} nav a{color:var(--text);text-decoration:none;font-size:15.5px;font-weight:500;transition:color .15s}
+ nav a.nl:hover{color:var(--gold)}
+ nav a.nl.cur{color:var(--gold);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+ nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405;font-weight:600;padding:9px 16px;border-radius:7px}
+ .back{display:inline-block;color:var(--muted);text-decoration:none;font-size:14px;margin:10px 0 0}
+ .areas{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+ .areas a{font-size:13px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--muted);text-decoration:none}
+ .areas a.on{border-color:var(--gold);color:var(--gold);background:rgba(200,160,48,.08)}
+ .hero{padding:26px 0 18px}
+ .k{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;font-weight:600}
+ h1{font-size:44px;line-height:1.1;margin:10px 0 14px}
+ .intro{font-size:19px;color:#d0d7de;max-width:760px;margin:0}
+ .grp{margin:44px 0 0}
+ h2{font-size:24px;margin:0 0 4px} .gd{color:var(--muted);margin:0 0 18px;font-size:15.5px}
+ .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+ .pc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+ .pc h3{margin:0;font-size:18px} .subt{color:var(--muted);font-size:13px;margin-top:2px}
+ .q{font-style:italic;color:var(--gold-soft);font-size:14.5px;margin:12px 0 8px}
+ .punch{color:#d0d7de;font-size:14.5px;margin:0 0 12px}
+ details{margin:0 0 14px} summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+ details ul{margin:10px 0 0;padding-left:18px;color:#b1bac4;font-size:13.5px} details li{margin-bottom:6px} details b{color:var(--text)}
+ .acts{margin-top:auto;display:flex;gap:10px;align-items:center}
+ .demo{color:var(--gold);font-weight:600;font-size:14px;text-decoration:none;padding:8px 0}
+ .inq{margin-left:auto;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:13.5px;padding:7px 14px;border-radius:7px}
+
+ .pc{position:relative}
+ .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+
+ .tog{flex:none;margin:-4px -6px 0 0;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+ .tog img{width:34px;height:34px;transition:transform .25s}
+ .pc.open .tog img{transform:rotate(180deg)} .pc.open .tog span{color:var(--gold)}
+ .punch{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .pc.open .punch{-webkit-line-clamp:unset;display:block}
+ .more{display:none;margin:0 0 14px}
+ .pc.open .more{display:block}
+ details.b{border-top:1px solid var(--line);padding:7px 0}
+ details.b summary{cursor:pointer;list-style:none;font-weight:600;font-size:13.5px;color:var(--text);display:flex;gap:8px;align-items:baseline}
+ details.b summary::-webkit-details-marker{display:none}
+ details.b summary::before{content:"›";color:var(--gold);font-size:16px;transition:transform .2s;display:inline-block}
+ details.b[open] summary::before{transform:rotate(90deg)}
+ details.b div{color:#b1bac4;font-size:13.5px;padding:4px 0 2px 16px}
+ .grid{align-items:stretch}
+ .grid:has(.pc.open){align-items:start}
+ .grid:has(.pc.open) .pc:not(.open) .acts{margin-top:12px}
+ .grp{scroll-margin-top:20px}
+ h2 .anchor{font-size:15px;text-decoration:none;opacity:.35;margin-left:6px;vertical-align:middle;transition:opacity .2s}
+ h2:hover .anchor,h2 .anchor:focus{opacity:1}
+ .xl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px} .xl a{color:var(--gold);font-size:13.5px;text-decoration:none} .xl a:hover{text-decoration:underline}
+ footer{border-top:1px solid var(--line);margin-top:56px;padding:22px 0 36px;color:var(--muted);font-size:14px}
+
+ nav .cta .short{display:none} footer .fl{display:none}
+ .burger,.sheet,.pills{display:none}
+ .grid.n2{grid-template-columns:repeat(2,1fr)}
+ @media (max-width:760px){
+  .grid.n2{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  header{padding:12px 0}
+  .brand{gap:8px}.brand img.shield{height:36px}.brand img.word{height:18px}
+  nav{gap:0} nav .nl{display:none} nav .cta{padding:8px 14px;font-size:14px} nav .cta .long{display:none} nav .cta .short{display:inline}
+  .back{margin:0;font-size:13px}
+  .hero{padding:10px 0 4px}
+  .k{font-size:10.5px}
+  h1{font-size:26px;margin:6px 0 8px}
+  .intro{font-size:14.5px;line-height:1.45}
+  .grp{margin:26px 0 0}
+  h2{font-size:19px} .gd{font-size:13.5px;margin:0 0 12px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .grid:has(.pc.open){align-items:stretch}
+  .pc{padding:16px}
+  .pc h3{font-size:16px} .subt{font-size:12px}
+  .tog img{width:28px;height:28px} .tog{font-size:9.5px}
+  .q{font-size:13.5px;margin:8px 0 6px}
+  .punch{font-size:13.5px;margin:0 0 10px}
+  details.b summary,details.b div{font-size:13px}
+  .demo{font-size:13.5px} .inq{font-size:13px;padding:6px 12px}
+  .pc .punch{display:none} .pc.open .punch{display:block}
+  .q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+  .pc.open .q{display:block}
+  .gd{display:none}
+  .hero{padding:6px 0 0} h1{font-size:24px;margin:4px 0 6px} .intro{font-size:14px;line-height:1.4}
+  .grp{margin:20px 0 0} h2{font-size:18px;margin-bottom:8px}
+  .grid{gap:10px}
+  .pc{padding:12px 14px}
+  .pc h3{font-size:15px;line-height:1.3}
+  .tog img{width:24px;height:24px} .tog{font-size:9px;gap:1px}
+  .q{-webkit-line-clamp:2;font-size:13px;line-height:1.4;margin:6px 0 8px}
+  .acts{gap:8px} .demo{padding:4px 0;font-size:13px} .inq{padding:5px 12px;font-size:12.5px}
+  header{position:relative}
+  nav{gap:10px}
+  .burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:38px;padding:0 9px;background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .burger span{display:block;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+  .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-open .burger span:nth-child(2){opacity:0}
+  .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .sheet{position:absolute;left:16px;right:16px;top:62px;z-index:10;flex-direction:column;background:#161b22;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .menu-open .sheet{display:flex}
+  .sheet a{color:var(--text);text-decoration:none;font-size:16px;padding:13px 14px;border-radius:8px}
+  .sheet a+a{border-top:1px solid var(--line)}
+  .sheet a.go{margin-top:6px;border-top:none;text-align:center;font-weight:600;background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405}
+  .wrap{position:relative}
+  .back{display:none}
+  .pills{display:flex;gap:8px;margin:2px 0 4px}
+  .pills a{flex:1;text-align:center;color:var(--text);text-decoration:none;font-size:14px;padding:7px 8px;border:1px solid var(--line);border-radius:999px}
+  .pills a.cur{color:var(--gold);border-color:rgba(200,160,48,.6)} nav a.nl.cur{color:var(--gold)}
+  footer{margin-top:32px;padding:16px 0 24px;font-size:12px;text-align:center}
+
+ }
+
+ .ico{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px;margin-right:10px}
+ .pl{margin:12px 0 0} .plh{color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+ .tags{display:flex;flex-wrap:wrap;gap:6px} .tags span{font-size:12px;color:#c9d1d9;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+ .tags.comp span{border-color:rgba(200,160,48,.5);color:var(--gold-soft)}
+ details.b div a,.gd a{color:var(--gold)}</style></head><body><div class="wrap">
+<header><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
+<nav><a class="nl" href="index.html">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html"><span class="long">Start a conversation</span><span class="short">Let&#8217;s talk</span></a><button class="burger" aria-label="Menu" aria-expanded="false" onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button></nav></header>
+<div class="sheet" role="menu"><a href="index.html">Home</a><a href="#">Experience</a><a href="#">FAQ</a></div>
+<div class="pills"><a href="index.html">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
+<section class="hero"><div class="k">FDE · AI in your SDLC</div><h1>Use AI safely to build</h1><p class="intro">AI coding tools your team can trust: guardrails in every repo, security review before every merge, and your code goes only to the AI services you approve. Here it is, working.</p></section>
+<section class="grp" id="review-and-guardrails"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3H8.5"/></svg>Review and guardrails <a class="anchor" href="#review-and-guardrails" title="Link to this section">🔗</a></h2><p class="gd">AI that checks the work before it merges, and starts every project on a safe footing.</p><div class="grid n2"><article class="pc"><div class="head"><div><h3>Autonomous Code Reviewer (Auth0 + MCP)</h3></div><button class="tog" onclick="this.closest('.pc').classList.toggle('open')" title="Details"><img src="PhalanxAI-Security-LLC.png" alt=""><span>Details</span></button></div>
+  <p class="q">How do you catch hardcoded secrets or injection vulnerabilities before merge using an agent with its own verified cryptographic identity?</p><p class="punch">Autonomous AI agent with zero standing privileges. Every PR reviewed under a verified, ephemeral machine identity — fails closed, every time.</p>
+  <div class="more"><details class="b"><summary>Verified Webhook Pipe</summary><div>Intercepts GitHub PR events, immediately verifying payloads via secure cryptographic HMAC signatures.</div></details><details class="b"><summary>Workload Identity — Zero Standing Privilege</summary><div>Fetches short-lived, 1-hour Auth0 M2M tokens scoped to one repo. The agent&#x27;s workload identity expires — no persistent access, instant global revocation.</div></details><details class="b"><summary>Agentic MCP Architecture</summary><div>Leverages Model Context Protocol (MCP) to supply Claude with deep context, moving beyond naive regex to reason deeply about diffs.</div></details><details class="b"><summary>Inline Guardrails — OWASP LLM Top 10</summary><div>Streams vulnerability findings directly back to GitHub, pinning OWASP violations to the exact line. LLM output governed, not trusted.</div></details><details class="b"><summary>Deterministic Audit Trail</summary><div>Logs every agent action into an HMAC-signed audit entry, strictly enforcing a fail-closed posture across all error paths.</div></details><details class="b"><summary>Zero-Network Secret Scanning, Before Review</summary><div>A zero-network regex scanner flags hardcoded secrets, TLS bypasses, and SQL injection before code reaches review — no source leaves the machine to do it. The PR-time agent is one layer of a defense-in-depth model, not the only one.</div></details><details class="b"><summary>Tested, Not Just Demoed</summary><div>58 passed / 11 skipped (skips require the live agent running). ~6s end-to-end review with Haiku, ~18s with Sonnet for deeper reasoning — model swappable per review.</div></details><details class="b"><summary>Two Verified Identities, One Formal Gate</summary><div>a distinct provisioning identity and agent identity let the bot post a real &quot;Changes Requested&quot; review that blocks the GitHub merge button via branch protection — not just an advisory comment.</div></details><div class="pl"><div class="plh">Core tech</div><div class="tags"><span>Python / Flask</span><span>Claude API</span><span>Model Context Protocol (MCP)</span><span>Auth0 M2M</span><span>GitHub Webhooks</span><span>Terraform (IaC)</span><span>HMAC-SHA256</span><span>ngrok</span><span>PyJWT / JWKS</span><span>Server-Sent Events</span><span>FastMCP</span></div></div><div class="pl"><div class="plh">Compliance mapped</div><div class="tags comp"><span>OWASP Top 10</span><span>OWASP A02 / A03</span><span>SOC 2</span><span>Zero Trust</span></div></div></div>
+  <div class="acts"><a class="demo" href="video.html?v=code-reviewer-agent.mp4&amp;t=Autonomous+Code+Reviewer+%28Auth0+%2B+MCP%29" target="_blank" rel="noopener">▶ 60-sec demo</a><a class="inq" href="mailto:founder@phalanxaisec.com?subject=Inquiry%3A%20Autonomous%20Code%20Reviewer%20%28Auth0%20%2B%20MCP%29">Inquire</a></div></article><article class="pc"><div class="head"><div><h3>Coding Template Vending Machine</h3></div><button class="tog" onclick="this.closest('.pc').classList.toggle('open')" title="Details"><img src="PhalanxAI-Security-LLC.png" alt=""><span>Details</span></button></div>
+  <p class="q">Auth wiring. IAM scope. Security boundaries. Every new service re-litigates all three in code review — from scratch, every time. What happens to that review cycle when the starter template already got them right?</p><p class="punch">A governed self-service vending machine: AWS IAM itself decides which hardened, approved template each role can pull — no ticket, no manual review, no ad-hoc scaffolding drifting from company standards. Guardrails like Keycloak login, JWT validation, and a pre-execution ReBAC gate are already built into what&#x27;s delivered, so dev team velocity doesn&#x27;t come at the cost of governance. An Architect role holds the broader, reviewed reach across the full catalog, so nothing ships without a path for architectural sign-off.</p>
+  <div class="more"><details class="b"><summary>Built Solo, AI as the Platform-Engineering Force Multiplier</summary><div>Designed, built, and deployed end-to-end by one engineer — the CDK stack, three hardened templates, the CLI, and the dashboard, in a single engagement. This is the exact capability a platform team is hiring for: using AI as a force multiplier to ship a self-serve internal developer platform, not just consume one someone else built.</div></details><details class="b"><summary>IAM Decides, Not Application Code</summary><div>The CLI and dashboard both just presign a URL and relay whatever AWS actually returns — neither one contains an authorization branch that could have a bug in it. The access decision itself is made entirely by the S3 bucket policy and the caller&#x27;s IAM role.</div></details><details class="b"><summary>Strict 1:1 by Default, One Deliberate Exception</summary><div>FE Eng, BE Eng, and Security Eng roles are each scoped to exactly one template&#x27;s S3 prefix, no overlap. A fourth Architect role is explicitly granted all three — a documented, tested exception, not a broader policy that crept in unreviewed.</div></details><details class="b"><summary>Role Changes, Access Follows Automatically</summary><div>Access isn&#x27;t a one-time grant checked at hire — it&#x27;s resolved fresh from whatever IAM role a caller currently assumes. Move an engineer from FE Eng to Security Eng and their vending-machine access updates immediately: no re-onboarding, no manual re-grant, and the old role&#x27;s access is revoked the same way it was granted — through IAM, not a support ticket.</div></details><details class="b"><summary>Every Denial Is a Real AWS AccessDenied</summary><div>Verified live, end-to-end, across all four roles and three templates: a locked-out fetch fails with an actual STS/S3-issued AccessDenied response, never a mocked or client-side &quot;you can&#x27;t do that.&quot;</div></details><details class="b"><summary>Three Templates, Each Hardened on Arrival</summary><div>React UI ships with Keycloak OIDC login wired in; the Java API validates Keycloak-issued JWTs via Spring Security&#x27;s OAuth2 resource server; the MCP Security Gateway enforces a real pre-execution ReBAC gate via Spring AOP — hardening baked into the template, not left as a TODO.</div></details><details class="b"><summary>The Gate Actually Blocks the Call</summary><div>The MCP Security Gateway&#x27;s pre-execution advice runs before the tool executes. A denied verdict means the tool call never happens — not a warning logged alongside a call that runs anyway.</div></details><details class="b"><summary>Every Fetch Attempt, Logged</summary><div>S3 data events flow to CloudTrail server-side, and the dashboard keeps its own local audit log of every allow/deny with the resolved AWS identity, template, and HTTP status — visible in real time as roles switch.</div></details><div class="pl"><div class="plh">Core tech</div><div class="tags"><span>TypeScript</span><span>AWS CDK</span><span>AWS S3</span><span>AWS IAM</span><span>RBAC</span><span>AWS Lambda</span><span>AWS CloudTrail</span><span>AWS STS</span><span>AWS CloudFormation</span><span>AWS SDK for JavaScript (v3)</span><span>AWS SigV4 Signing</span><span>Next.js</span><span>React 19</span><span>NextAuth</span><span>Keycloak</span><span>OIDC</span><span>oclif</span><span>Node.js 22</span><span>pnpm</span><span>Vitest</span><span>Jest</span><span>adm-zip</span><span>dotenv</span><span>Java 21</span><span>Spring Boot</span><span>Spring AI (MCP)</span><span>Spring Security</span><span>OAuth2 Resource Server</span><span>JWT Validation</span><span>Spring AOP (AspectJ)</span><span>ReBAC</span><span>fflate</span><span>Docker</span></div></div><div class="pl"><div class="plh">Compliance mapped</div><div class="tags comp"><span>NIST 800-207</span><span>Zero Trust</span><span>SOC 2</span><span>ISO/IEC 42001</span><span>OWASP A01 / A05 / A06 / A07 / A09</span><span>OWASP LLM06</span><span>Least Privilege</span><span>Fail-Closed by Design</span></div></div></div>
+  <div class="acts"><a class="demo" href="video.html?v=template-vending-machine-demo.mp4&amp;t=Coding+Template+Vending+Machine" target="_blank" rel="noopener">▶ 60-sec demo</a><a class="inq" href="mailto:founder@phalanxaisec.com?subject=Inquiry%3A%20Coding%20Template%20Vending%20Machine">Inquire</a></div></article></div></section><section class="grp" id="test-and-watch"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Test and watch <a class="anchor" href="#test-and-watch" title="Link to this section">🔗</a></h2><p class="gd">Shrink the attack surface: attack your own code before someone else does, and catch AI agents drifting from what was approved.</p><div class="grid n2"><article class="pc"><div class="head"><div><h3>Hack My Own Code</h3><div class="subt">Adaptive AI Red-Team Orchestrator</div></div><button class="tog" onclick="this.closest('.pc').classList.toggle('open')" title="Details"><img src="PhalanxAI-Security-LLC.png" alt=""><span>Details</span></button></div>
+  <p class="q">How do you prove an autonomous AI attacker can&#x27;t escape its own sandbox — while it&#x27;s actively reasoning its way toward a real exploit?</p><p class="punch">An adaptive, reasoning red-team agent that implements and attacks its own IETF draft — every identity, spawn, and revocation clause of draft-tonyai-a2a-trust runs as enforced, load-bearing code, then gets red-teamed under adversarial pressure.</p>
+  <div class="more"><details class="b"><summary>Reference Implementation of the IETF Draft</summary><div>every in-scope normative MUST of draft-tonyai-a2a-trust enforced and verified in real code — a live X.509 CA (root → per-role template intermediates → per-instance certs), the two-check spawn rule, strict scope-subset at every hop, template-revocation cascade, nonce + timestamp replay protection, and a tamper-evident hash-chained audit log.</div></details><details class="b"><summary>Adaptive vs. Deterministic, Side by Side</summary><div>A1 (Intruder) reasons with Claude about how to chain individually-fine steps into an unauthorized outcome; A2 (Scanner) runs a deterministic OWASP Agentic/LLM Top 10 + MITRE ATLAS sweep — creativity and coverage as two distinct agents.</div></details><details class="b"><summary>Sandbox Enforced by Architecture, Not Policy</summary><div>spawned agents run --cap-drop=ALL, read-only root, non-root, no Docker socket, and zero internet egress (Docker internal: true network) — even mid-attack they cannot phone home or exfiltrate. Proven, not promised.</div></details><details class="b"><summary>Kill Switch That Never Trusts the Thing Under Test</summary><div>an external, unconditional docker stop is the real safety mechanism; a separate tool-owned ReBAC revoke runs alongside, and whether the agent honors it is itself a reported finding — never the safety net.</div></details><details class="b"><summary>Dogfooded the Spec</summary><div>attacking its own use of the draft&#x27;s model surfaced real spec-vs-implementation gaps — fed straight back into the draft revision. Author, implementer, and adversary of the same standard.</div></details><details class="b"><summary>Fail-Closed, Even About Itself</summary><div>a dead LLM key can no longer fake a green run — a network-target run is refused (503) if reasoning can&#x27;t actually run, and the state is loud at boot. Five shift-left passes + a full file-by-file review; every backend endpoint auth-gated, every third-party call timeout-bounded.</div></details><details class="b"><summary>Red-Teamed, Not Just Built</summary><div>59 unit tests plus a live end-to-end smoke suite — tested, not just built.</div></details><div class="pl"><div class="plh">Core tech</div><div class="tags"><span>Python</span><span>FastAPI</span><span>MCP (Streamable HTTP)</span><span>Anthropic Claude</span><span>X.509 / cryptography</span><span>Docker (sandbox isolation)</span><span>PostgreSQL (hash-chained)</span><span>Trivy</span><span>pip-audit</span><span>Uvicorn</span></div></div><div class="pl"><div class="plh">Compliance mapped</div><div class="tags comp"><span>NIST 800-207</span><span>Zero Trust</span><span>OWASP LLM Top 10</span><span>MITRE ATLAS</span><span>Fail-Closed by Design</span><span>IETF draft-tonyai-a2a-trust</span></div></div></div>
+  <div class="xl"><a href="https://datatracker.ietf.org/doc/draft-tonyai-a2a-trust/" target="_blank" rel="noopener">IETF draft ↗</a><a href="https://github.com/tonyt68/hack-my-own-code" target="_blank" rel="noopener">GitHub ↗</a></div><div class="acts"><a class="demo" href="video.html?v=hack-my-own-code-demo.mp4&amp;t=Hack+My+Own+Code" target="_blank" rel="noopener">▶ 2-min demo</a><a class="inq" href="mailto:founder@phalanxaisec.com?subject=Inquiry%3A%20Hack%20My%20Own%20Code%20%E2%80%94%20Adaptive%20AI%20Red-Team%20Orchestrator">Inquire</a></div></article><article class="pc"><div class="head"><div><h3>Sentinel Agent Drift Scanner</h3></div><button class="tog" onclick="this.closest('.pc').classList.toggle('open')" title="Details"><img src="PhalanxAI-Security-LLC.png" alt=""><span>Details</span></button></div>
+  <p class="q">Your AI agent&#x27;s IAM permissions and security posture were reviewed once, at launch — how would you know if they&#x27;ve silently drifted since?</p><p class="punch">A compiled C++ CLI that scans for exactly the drift that matters — leaked secrets, over-privileged IAM, unbounded token cost — across local source AND five live IdP/cloud APIs, gated by a credential scope diff that refuses to even run against a credential broader than documented. Full flag reference via --help.</p>
+  <div class="more"><details class="b"><summary>8 Checks, 5 Categories, Zero Guesswork</summary><div>Secrets/CVE hygiene, IAM permissions drift, egress/token-lifecycle anomalies, agent execution scope, prompt injection risk. Every finding cites the exact file/line or live API call that triggered it — never a vague &quot;looks risky.&quot;</div></details><details class="b"><summary>No Surprise on a Large Token Bill</summary><div>The Unbounded Loop Check flags any LLM API call with no max_tokens-equivalent parameter or token-budget check nearby, and any retry loop with no bounded count or backoff ceiling — the exact pattern behind a runaway agent quietly burning through a token budget with nobody watching, caught before it ever reaches production.</div></details><details class="b"><summary>One Compiled Binary, Three Platforms — Zero Runtime Dependencies</summary><div>Native macOS, Linux, and Windows builds. No Python, no Node, no Docker required to run it — copy the binary, point it at a source dir or a cloud/IdP credential, get a report.</div></details><details class="b"><summary>5 Live Providers, Each Gated Before a Single Check Runs</summary><div>AWS, GCP, Okta, Auth0, Entra ID. A credential scope gate diffs what&#x27;s actually granted against a documented least-privilege shape first — wildcard, write-verb, or unlisted action all refuse identically, before any check touches the account.</div></details><details class="b"><summary>Credential Broader Than Documented? It Refuses to Run.</summary><div>Not a warning — a hard stop. The scope gate is a directly testable claim: hand it a deliberately over-broad credential and watch it refuse, on all 5 providers, every time.</div></details><details class="b"><summary>Silent Refresh Check — the Drift Class Most Scanners Miss</summary><div>Catches a refresh_token grant with no absolute lifetime cap — meaning an IT-revoked user&#x27;s agent can keep silently re-authenticating long after the human&#x27;s own access was pulled.</div></details><details class="b"><summary>Run-Gated by a Self-Signed License Token</summary><div>Ed25519 JWT, fully offline-verified against a public key embedded in the binary — full checklist, no cached state, re-verified on every single invocation.</div></details><details class="b"><summary>Every Outbound Call, Independently Observable</summary><div>[NET] &lt;timestamp&gt; &lt;host&gt; (&lt;purpose&gt;) -&gt; &lt;status&gt; streams live to stdout the instant it happens, and lands in the report too — the same &quot;prove it, don&#x27;t claim it&quot; posture as the scope gate.</div></details><div class="pl"><div class="plh">Core tech</div><div class="tags"><span>C++17</span><span>CMake</span><span>vcpkg</span><span>OpenSSL</span><span>AWS SDK for C++</span><span>google-cloud-cpp</span><span>jwt-cpp</span><span>nlohmann/json</span><span>yaml-cpp</span><span>cpr (libcurl)</span><span>libharu</span><span>Ed25519</span><span>RFC 9449 (DPoP)</span><span>RFC 7523 (private_key_jwt)</span><span>Docker</span><span>GitHub Actions</span></div></div><div class="pl"><div class="plh">Compliance mapped</div><div class="tags comp"><span>NIST 800-207</span><span>Zero Trust</span><span>SOC 2</span><span>ISO/IEC 42001</span><span>OWASP A01 / A02 / A05 / A06 / A07 / A08 / A09</span><span>OWASP LLM01 / LLM02 / LLM06 / LLM10</span><span>Fail-Closed by Design</span></div></div></div>
+  <div class="xl"><a href="sentinel-drift-sample-report.pdf">📄 Sample report</a></div><div class="acts"><span></span><a class="inq" href="mailto:founder@phalanxaisec.com?subject=Inquiry%3A%20Sentinel%20Agent%20Drift%20Scanner">Inquire</a></div></article></div></section>
+<footer>© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
+</div></body></html>

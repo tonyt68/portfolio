@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo · PhalanxAI Security</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-shield-32.png">
+<link rel="apple-touch-icon" href="favicon-shield-180.png">
+<style>
+ *{box-sizing:border-box} html,body{margin:0;height:100%;background:#000;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+ body{display:flex;flex-direction:column;min-height:100dvh}
+ .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:#0d1117;border-bottom:1px solid #30363d}
+ .bar img{height:30px} .t{flex:1;min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bar a,.bar button{color:#c8a030;font-weight:600;font-size:14px;text-decoration:none;background:none;border:1px solid rgba(200,160,48,.5);border-radius:7px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+ main{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+ video{width:100%;height:100%;max-height:calc(100dvh - 56px);object-fit:contain;background:#000}
+ .err{padding:40px 20px;text-align:center;color:#c9d1d9} .err a{color:#c8a030}
+ @media (max-width:600px){ .bar{flex-wrap:wrap;row-gap:8px} .bar img{height:24px} .t{order:3;flex-basis:100%;white-space:normal;font-size:14px} .bar a,.bar button{font-size:13px;padding:5px 10px} .bar button{margin-left:auto} video{max-height:calc(100dvh - 96px)} }
+</style></head><body>
+<div class="bar"><img src="PhalanxAI-Security-LLC.png" alt=""><div class="t" id="title">Demo</div>
+<button id="fs" type="button">Full screen</button><a href="index.html" id="site">Home</a></div>
+<main id="main"></main>
+<script>
+(function(){
+  // Only plays demo files from the site's own video host; anything else is refused.
+  var BASE='https://d3ps4pwww7wyqq.cloudfront.net/';
+  var q=new URLSearchParams(location.search), v=q.get('v')||'', t=(q.get('t')||'Demo').slice(0,120);
+  var main=document.getElementById('main');
+  document.getElementById('title').textContent=t; document.title=t+' · Demo · PhalanxAI Security';
+  if(!/^[A-Za-z0-9._-]{1,100}\.mp4$/.test(v)){
+    var d=document.createElement('div'); d.className='err';
+    d.innerHTML='That demo could not be found. <a href="index.html">Go to the front page</a>.';
+    main.appendChild(d); document.getElementById('fs').hidden=true; return;
+  }
+  var vid=document.createElement('video');
+  vid.src=BASE+v; vid.controls=true; vid.playsInline=true; vid.preload='metadata'; vid.setAttribute('playsinline','');
+  main.appendChild(vid);
+  vid.play().catch(function(){ /* browser blocked autoplay with sound: the play button is there */ });
+  document.getElementById('fs').addEventListener('click',function(){
+    if(vid.requestFullscreen) vid.requestFullscreen();
+    else if(vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
+  });
+})();
+</script>
+</body></html>
