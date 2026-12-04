@@ -54,14 +54,11 @@
   header{position:relative}
   .hero{position:relative}
   .btns{align-items:center}
-  .more-links{color:var(--muted);font-size:15.5px;margin-left:6px}
+  .more-links{display:none}
+  .btn.ghost{transition:color .2s}
+  .btn.ghost:hover,.btn.ghost:focus-visible{color:var(--gold)}
   .more-links a{color:var(--gold);font-weight:600;text-decoration:none;text-underline-offset:4px}
   .more-links a:hover{text-decoration:underline}
-  .qr{position:absolute;right:0;top:64px;text-align:center}
-  .qr img{width:150px;height:150px;border-radius:10px;border:1.5px solid var(--line);display:block;background:#fff}
-  .qr span{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
-  @media (min-width:761px){.hero h1,.hero .sub,.hero .proof,.hero .tag{max-width:calc(100% - 190px)}}
-  @media (max-width:760px){.qr{display:none}}
   .help{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:72px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px}
   a.card{position:relative;border-top:2px solid rgba(200,160,48,.55)}
@@ -111,9 +108,9 @@
     .tag{display:flex;justify-content:center;gap:10px;max-width:100%;font-size:13.5px;line-height:1.35;padding:6px 6px;margin:0 0 10px;
          border-left:none;border-top:1px solid rgba(200,160,48,.45);border-bottom:1px solid rgba(200,160,48,.45);border-radius:0;background:none;text-wrap:balance;text-align:left}
     .tag svg{width:20px;height:20px}
-    .btns{display:block}.btns .btn{display:block;text-align:center;padding:10px;font-size:15px}
+    .btns{display:block}.btns .btn{display:block;text-align:center;padding:10px;font-size:15px}.btns .btn.ghost{display:none}
+    .more-links{display:block;color:var(--muted);text-align:center;margin:6px 0 0;font-size:13px}
     .proof{display:none}
-    .more-links{display:block;text-align:center;margin:6px 0 0;font-size:13px}
     h2{display:none}
     .help{grid-template-columns:1fr;gap:5px;margin-bottom:8px}
     a.card{padding:9px 48px 9px 14px;border-radius:10px}
@@ -135,13 +132,12 @@
   <header><button class="qr-btn" type="button" aria-label="Show my QR code" onclick="document.getElementById('qr-dlg').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg></button><div class="brand"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></div></header>
 
   <section class="hero">
-    <div class="qr"><img src="qr-contact.png" alt="QR code: phalanxaisec.com/contact"><span>Scan to connect</span></div>
     <div class="eyebrow"><span class="long">Principal Forward Deployed Engineer · Identity &amp; AI Security</span><span class="short">Principal FDE · Identity &amp; AI Security</span></div>
     <h1>Safe AI for companies without a big&#8209;company security team.</h1>
     <p class="sub">28 years building secure software. Now I embed with your team to secure the AI you ship and the AI you build with.</p>
     <p class="proof"><a href="resume.html">Named inventor, US patent</a><span class="sep">·</span><a href="identity.html#agent-to-agent-trust">Author, IETF Internet-Draft</a><span class="sep">·</span><a href="ai-in-products.html">Working demos</a></p>
     <p class="tag"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c8a030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="gold">Your code, your data and your keys stay under your control.</span></p>
-    <div class="btns"><a class="btn primary" href="contact.html">Start a conversation</a><span class="more-links">or see my <a href="resume.html">Experience</a> · <a href="faq.html">FAQ</a></span></div>
+    <div class="btns"><a class="btn primary" href="contact.html">Talk to us</a><a class="btn ghost" href="faq.html">FAQ</a><a class="btn ghost" href="resume.html">Experience</a><span class="more-links">or see my <a href="resume.html">Experience</a> · <a href="faq.html">FAQ</a></span></div>
   </section>
 
   <h2 id="areas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>How I help</h2>
