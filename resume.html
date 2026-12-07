@@ -144,7 +144,7 @@
  .sec-d summary h2{margin:0} .sec-d summary::after{content:"›";color:var(--gold);font-size:22px;margin-left:10px;transition:transform .2s} .sec-d[open] summary::after{transform:rotate(90deg)}
  details.b.sec-d{border-top:0;padding:0} details.b.sec-d summary::before{display:none} .sec-d .plain,.sec-d .glance{margin-top:12px}
  .terms{margin-top:40px;color:var(--muted);font-size:13.5px} .terms b{color:var(--text)}
- .printmode header,.printmode .pills,.printmode .printbtn,.printmode .printwrap{display:none}
+ .printmode header,.printmode .pills,.printmode .printbtn,.printmode .printwrap,.printmode .printicon{display:none}
  .proof{color:#c9d1d9;font-size:15px;margin:-8px 0 20px;max-width:900px} .proof b{color:var(--gold)}
  .plugsub{color:var(--muted);font-size:15px;margin:-6px 0 14px}
  .facts{color:var(--muted);font-size:14px;margin:0 0 20px}
@@ -179,7 +179,7 @@
  @media print{
   html,body{background:#fff !important;color:#111 !important} body{font-size:10.5pt;line-height:1.38}
   .wrap{max-width:none;padding:0}
-  header,.pills,.ctas,.printbtn,.printwrap,#years,.anchor,.hint,.slider{display:none !important}
+  header,.pills,.ctas,.printbtn,.printwrap,.printicon,#years,.anchor,.hint,.slider{display:none !important}
   .printonly{display:block !important}
   .who{margin:0 0 4px} .who img{width:58px;height:58px;border:1.5px solid #8a6a10} .who h1{font-size:20pt;color:#111}
   .who .t{color:#7a5a00;font-size:11.5pt} .who .co,.who .loc{color:#333;font-size:9.5pt}
@@ -238,6 +238,11 @@
  .printwrap{margin-left:10px}
  .printlink{color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;font-weight:600;padding:3px 11px;border:1px solid rgba(234,179,8,.5);border-radius:999px;background:rgba(234,179,8,.08);vertical-align:1px;transition:background .15s,border-color .15s}
  .printlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .printicon{display:none}
+ @media (max-width:760px){
+  .printicon{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;align-self:flex-start;flex:none;width:40px;height:40px;border:1px solid rgba(234,179,8,.5);border-radius:10px;background:rgba(234,179,8,.08);color:var(--gold)}
+  .printicon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ }
  .printlink:hover,.printlink:focus-visible{background:rgba(234,179,8,.18);border-color:rgba(234,179,8,.8);outline:none}
  details.qa[open]{background:#14161D;border-radius:8px;padding:0 20px 4px;border-top-color:transparent;margin:6px 0}
 }
@@ -274,7 +279,7 @@ header.sc nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a
 <header class="sc"><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
 <nav><a class="nl" href="index.html">Home</a><a class="nl cur" href="resume.html" aria-current="page">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html">Contact me</a></nav></header>
 <div class="pills sc-pills"><a href="index.html">Home</a><a href="resume.html" class="cur">Experience</a><a href="faq.html">FAQ</a></div>
-<section class="who"><img src="TonyAI.png" alt=""><div><h1>Anthony James Trujillo</h1><div class="t">Principal Forward Deployed Engineer · Identity &amp; AI Security</div><div class="co">Founder, PhalanxAI Security LLC</div><div class="loc">Herriman, Utah · (435) 850-7078 · founder@phalanxaisec.com<span class="printwrap"><a class="printlink" href="resume-1page.html?print=1" aria-label="Print or save my one-page resume as a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><rect x="6" y="14" width="12" height="8"/><path d="M18 12.5h.01"/></svg>Print 1-page resume</a></span></div></div></section>
+<section class="who"><img src="TonyAI.png" alt=""><div><h1>Anthony James Trujillo</h1><div class="t">Principal Forward Deployed Engineer · Identity &amp; AI Security</div><div class="co">Founder, PhalanxAI Security LLC</div><div class="loc">Herriman, Utah · (435) 850-7078 · founder@phalanxaisec.com<span class="printwrap"><a class="printlink" href="resume-1page.html?print=1" aria-label="Print or save my one-page resume as a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><rect x="6" y="14" width="12" height="8"/><path d="M18 12.5h.01"/></svg>Print 1-page resume</a></span></div></div><a class="printicon" href="resume-1page.html?print=1" aria-label="Print my one-page resume" title="Print my one-page resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><rect x="6" y="14" width="12" height="8"/><path d="M18 12.5h.01"/></svg></a></section>
 <p class="proof"><b>Running code, not slides</b> · 20 working solutions with demos · IETF author · 100,000+ users secured · 13 years at Henry Schein One</p>
 
 <h2 class="lbl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg>How you plug me in</h2>
