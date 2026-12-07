@@ -130,11 +130,39 @@
  .pl{margin:12px 0 0} .plh{color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
  .tags{display:flex;flex-wrap:wrap;gap:6px} .tags span{font-size:12px;color:#c9d1d9;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
  .tags.comp span{border-color:rgba(200,160,48,.5);color:var(--gold-soft)}
- details.b div a,.gd a{color:var(--gold)}</style></head><body><div class="wrap">
-<header><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
-<nav><a class="nl" href="index.html">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html"><span class="long">Contact me</span><span class="short">Contact me</span></a><button class="burger" aria-label="Menu" aria-expanded="false" onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button></nav></header>
-<div class="sheet" role="menu"><a href="index.html">Home</a><a href="#">Experience</a><a href="#">FAQ</a></div>
-<div class="pills"><a href="index.html">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
+ details.b div a,.gd a{color:var(--gold)}</style><style id="site-chrome">
+/* Shared header + footer (site_chrome.py). Same on every page. */
+header.sc{display:flex;align-items:center;justify-content:space-between;padding:18px 0;margin:0;line-height:1.5;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header.sc .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+header.sc .brand img.shield{height:52px;width:auto} header.sc .brand img.word{height:28px;width:auto}
+header.sc nav{display:flex;align-items:center;gap:26px}
+header.sc nav a{color:#e6edf3;text-decoration:none;font-size:15.5px;font-weight:500;transition:color .15s}
+header.sc nav a.nl:hover{color:#c8a030}
+header.sc nav a.nl.cur{color:#c8a030;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header.sc nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405;font-weight:600;padding:9px 16px;border-radius:7px;border:0;margin:0;text-align:center}
+.sc-pills{display:none}
+@media (max-width:760px){
+ header.sc{padding:12px 0}
+ header.sc .brand{gap:8px} header.sc .brand img.shield{height:36px} header.sc .brand img.word{height:18px}
+ header.sc nav{gap:8px} header.sc nav a.nl{display:none}
+ header.sc nav a.cta{padding:9px 16px;font-size:14px}
+ .sc-pills{display:flex;gap:8px;margin:2px 0 4px;line-height:1.5}
+ .sc-pills a{flex:1;text-align:center;color:#e6edf3;text-decoration:none;font-size:14px;padding:7px 8px;border:1px solid #30363d;border-radius:999px}
+ .sc-pills a.cur{color:#c8a030;border-color:rgba(200,160,48,.6)}
+}
+@media screen{
+ footer.sc{border-top:1px solid #30363d;margin:56px 0 0;padding:24px 0 40px;color:#8b949e;font-size:14px;text-align:left;line-height:1.5}
+}
+@media screen and (max-width:760px){
+ footer.sc{border-top:none;margin-top:8px;padding:4px 0 6px;font-size:11px;text-align:center}
+}
+.printmode .sc-pills{display:none}
+</style>
+</head><body><div class="wrap">
+<header class="sc"><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
+<nav><a class="nl" href="index.html">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html">Contact me</a></nav></header>
+<div class="pills sc-pills"><a href="index.html">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
 <section class="hero"><div class="k">AI in your products</div><h1>Secure the AI you ship</h1><p class="intro">Agents and AI features get identity on every call, least privilege to keep the blast radius small, human approval where it matters, and a full audit trail. Here it is, working.</p></section>
 <section class="grp" id="agents-that-cant-overstep"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 11l2 2 4-4"/></svg>Agents that can't overstep <a class="anchor" href="#agents-that-cant-overstep" title="Link to this section">🔗</a></h2><p class="gd">Separation of duties for AI: an agent can recommend and request, but it can't approve its own actions or move money on its own authority. That's the OWASP risk called excessive agency.</p><div class="grid n3"><article class="pc"><div class="head"><div><h3>Zero Trust Human-in-the-Loop (HITL) Payments</h3></div><button class="tog" onclick="this.closest('.pc').classList.toggle('open')" title="Details"><img src="PhalanxAI-Security-LLC.png" alt=""><span>Details</span></button></div>
   <p class="q">An MCP tool lets an autonomous agent request a payment — what stops it from approving that payment too?</p><p class="punch">An AI agent can request a payment. It can never approve one — a Cedar policy routes it to a named human, capped at that human&#x27;s own spending limit.</p>
@@ -164,5 +192,5 @@
   <p class="q">How do you let an AI agent investigate live AWS infrastructure — and guarantee every query it runs is signed, tracked, and provable?</p><p class="punch">Security investigations: 45 minutes → 80 seconds. Plain English in, forensically verified answer out.</p>
   <div class="more"><details class="b"><summary>Agentic Workflow — MCP Forensics</summary><div>Natural language drives an autonomous multi-service AWS investigation. The agentic workflow spans CloudTrail + CloudWatch + DynamoDB in a single governed query.</div></details><details class="b"><summary>45 min → 80 sec</summary><div>Security investigations that required a senior engineer now run in under a minute and a half — same depth, deterministic output, guardrails on every LLM action.</div></details><details class="b"><summary>AI Governance — KMS-Signed Queries</summary><div>Every LLM-driven infrastructure query signed via AWS KMS and bound to an immutable tracking ID. No agentic action is unverifiable.</div></details><details class="b"><summary>Same Production Key as Sentinel FIPS</summary><div>every tool response is signed with the identical FIPS-validated KMS key backing sentinel-fips — not a toy demo key.</div></details><details class="b"><summary>Don&#x27;t Trust Me, Verify Me</summary><div>a dedicated verify_setup tool proves the server&#x27;s own IAM identity and DynamoDB connectivity before any investigation runs. Read-only least privilege — the IAM role can Get/Scan/Filter/Verify, never write or sign.</div></details><details class="b"><summary>Real Production Telemetry</summary><div>reads the live rebac and orchestrator log tables from the actual running sentinel-fips stack. Confirmed 2026-07-14: a real Sentinel.AuthChainBroken alert fired and reached the real inbox from exactly this interaction.</div></details><div class="pl"><div class="plh">Core tech</div><div class="tags"><span>FastMCP</span><span>Python</span><span>Boto3</span><span>CloudTrail</span><span>CloudWatch</span><span>AWS KMS</span><span>DynamoDB</span></div></div><div class="pl"><div class="plh">Compliance mapped</div><div class="tags comp"><span>SOC 2</span><span>OWASP Top 10</span><span>NIST 800-207</span><span>FIPS 140-3</span></div></div></div>
   <div class="acts"><a class="demo" href="video.html?v=sentinel-mcp-demo.mp4&amp;t=Sentinel+MCP" target="_blank" rel="noopener">▶ 80-sec demo</a><a class="inq" href="mailto:founder@phalanxaisec.com?subject=Inquiry%3A%20Sentinel%20MCP%20%E2%80%94%20AWS%20Ops%20Toolkit">Inquire</a></div></article></div></section>
-<footer>© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
+<footer class="sc">© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
 </div></body></html>

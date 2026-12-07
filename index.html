@@ -19,17 +19,16 @@
   body{min-height:100vh;background-repeat:no-repeat}
   body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1a2030 0%,var(--bg) 60%);color:var(--text);
        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
   html{scroll-behavior:smooth}
-  header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+  header{padding:18px 0;display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
   nav{display:flex;align-items:center;gap:26px} nav a{color:var(--text);text-decoration:none;font-size:15.5px;font-weight:500;transition:color .15s}
   nav a.nl:hover{color:var(--gold)}
   nav a.nl.cur{color:var(--gold);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
   nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405;font-weight:600;padding:9px 16px;border-radius:7px;border:0;margin:0;text-align:center}
-  @media (max-width:900px) and (min-width:761px){.brand img.shield{height:56px}.brand img.word{height:30px} nav{gap:18px}}
   .pills{display:none}
-  .brand{gap:18px}.brand img.shield{height:84px}.brand img.word{height:46px}
+  .brand img.shield{height:52px}.brand img.word{height:28px}
   .hero{padding:24px 0 40px}
   .eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600}
   h1{font-size:54px;line-height:1.12;margin:16px 0 24px;font-weight:700;max-width:860px;letter-spacing:-.01em}
@@ -99,7 +98,7 @@
   .choice .q{font-weight:700;font-size:18px;margin-bottom:6px}
   .choice p{color:#b1bac4;font-size:15px;margin:0 0 20px;min-height:46px}
   .choice .btn{display:inline-block}
-  .intro{display:flex;gap:28px;align-items:center;max-width:1000px;margin:18px 0 64px}
+  .intro{display:flex;gap:28px;align-items:center;max-width:1000px;margin:18px 0 8px}
   .intro .lead{font-size:36px;line-height:1.22;margin:0;font-weight:700;letter-spacing:-.01em;color:var(--text);text-wrap:pretty}
   .intro img{width:112px;height:112px;border-radius:50%;border:2px solid var(--gold);flex:none}
   .intro p{margin:0;font-size:20px;line-height:1.45;color:#d0d7de}
@@ -111,15 +110,15 @@
   .eyebrow .short{display:none}
   h1,.sub{text-wrap:balance}
   @media (max-width:760px){
-    .wrap{padding:0 18px}
+    .wrap{padding:0 16px}
     .qr-btn{display:block}
-    header{padding:10px 0 0}
-    nav{gap:8px} nav .nl{display:none} nav a.cta{padding:8px 14px;font-size:14px}
-    .pills{display:flex;gap:8px;margin:8px 0 4px}
+    header{padding:12px 0}
+    nav{gap:8px} nav .nl{display:none} nav a.cta{padding:9px 16px;font-size:14px}
+    .pills{display:flex;gap:8px;margin:2px 0 4px}
     .pills a{flex:1;text-align:center;color:var(--text);text-decoration:none;font-size:14px;padding:7px 8px;border:1px solid var(--line);border-radius:999px}
     .pills a.cur{color:var(--gold);border-color:rgba(200,160,48,.6)}
-    .brand{gap:10px}
-    .brand img.shield{height:38px}.brand img.word{height:19px}
+    .brand{gap:8px}
+    .brand img.shield{height:36px}.brand img.word{height:18px}
     .hero{padding:6px 0 6px;text-align:center}
     .eyebrow{font-size:10.5px;letter-spacing:.16em}
     .eyebrow .long{display:none}.eyebrow .short{display:inline}
@@ -156,10 +155,40 @@
     footer{text-align:center;font-size:11px;padding:4px 0 6px;border-top:none}
   }
 
-</style></head><body>
+</style><style id="site-chrome">
+/* Shared header + footer (site_chrome.py). Same on every page. */
+header.sc{display:flex;align-items:center;justify-content:space-between;padding:18px 0;margin:0;line-height:1.5;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header.sc .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+header.sc .brand img.shield{height:52px;width:auto} header.sc .brand img.word{height:28px;width:auto}
+header.sc nav{display:flex;align-items:center;gap:26px}
+header.sc nav a{color:#e6edf3;text-decoration:none;font-size:15.5px;font-weight:500;transition:color .15s}
+header.sc nav a.nl:hover{color:#c8a030}
+header.sc nav a.nl.cur{color:#c8a030;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header.sc nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405;font-weight:600;padding:9px 16px;border-radius:7px;border:0;margin:0;text-align:center}
+.sc-pills{display:none}
+@media (max-width:760px){
+ header.sc{padding:12px 0}
+ header.sc .brand{gap:8px} header.sc .brand img.shield{height:36px} header.sc .brand img.word{height:18px}
+ header.sc nav{gap:8px} header.sc nav a.nl{display:none}
+ header.sc nav a.cta{padding:9px 16px;font-size:14px}
+ .sc-pills{display:flex;gap:8px;margin:2px 0 4px;line-height:1.5}
+ .sc-pills a{flex:1;text-align:center;color:#e6edf3;text-decoration:none;font-size:14px;padding:7px 8px;border:1px solid #30363d;border-radius:999px}
+ .sc-pills a.cur{color:#c8a030;border-color:rgba(200,160,48,.6)}
+}
+@media screen{
+ footer.sc{border-top:1px solid #30363d;margin:56px 0 0;padding:24px 0 40px;color:#8b949e;font-size:14px;text-align:left;line-height:1.5}
+}
+@media screen and (max-width:760px){
+ footer.sc{border-top:none;margin-top:8px;padding:4px 0 6px;font-size:11px;text-align:center}
+}
+.printmode .sc-pills{display:none}
+</style>
+</head><body>
 <div class="wrap">
-  <header><a class="brand" href="#" aria-label="PhalanxAI Security, back to top"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a><nav><a class="nl cur" href="#">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><button class="qr-btn" type="button" aria-label="Show my QR code" onclick="document.getElementById('qr-dlg').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg></button><a class="cta" href="contact.html">Contact me</a></nav></header>
-<div class="pills"><a href="#" class="cur">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
+  <header class="sc"><a class="brand" href="#" aria-label="PhalanxAI Security, back to top"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
+<nav><a class="nl cur" href="#" aria-current="page">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><button class="qr-btn" type="button" aria-label="Show my QR code" onclick="document.getElementById('qr-dlg').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg></button><a class="cta" href="contact.html">Contact me</a></nav></header>
+<div class="pills sc-pills"><a href="#" class="cur">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
 
   <section class="hero">
     <div class="eyebrow"><span class="long">Principal Forward Deployed Engineer · Identity &amp; AI Security</span><span class="short">Principal FDE · Identity &amp; AI Security</span></div>
@@ -181,7 +210,7 @@
     <div class="who">Tony Trujillo · Principal Engineer &amp; Founder, PhalanxAI Security</div></div>
   </div>
 
-  <footer>© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
+  <footer class="sc">© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
 </div>
 <dialog id="qr-dlg" class="qr-dlg" onclick="this.close()"><div class="qr-card"><img src="qr-contact.png" alt="QR code: phalanxaisec.com/contact"><b>Scan to connect</b><span>phalanxaisec.com/contact · tap anywhere to close</span></div></dialog>
 </body></html>

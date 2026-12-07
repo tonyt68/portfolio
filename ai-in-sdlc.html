@@ -130,11 +130,39 @@
  .pl{margin:12px 0 0} .plh{color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
  .tags{display:flex;flex-wrap:wrap;gap:6px} .tags span{font-size:12px;color:#c9d1d9;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
  .tags.comp span{border-color:rgba(200,160,48,.5);color:var(--gold-soft)}
- details.b div a,.gd a{color:var(--gold)}</style></head><body><div class="wrap">
-<header><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
-<nav><a class="nl" href="index.html">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html"><span class="long">Contact me</span><span class="short">Contact me</span></a><button class="burger" aria-label="Menu" aria-expanded="false" onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button></nav></header>
-<div class="sheet" role="menu"><a href="index.html">Home</a><a href="#">Experience</a><a href="#">FAQ</a></div>
-<div class="pills"><a href="index.html">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
+ details.b div a,.gd a{color:var(--gold)}</style><style id="site-chrome">
+/* Shared header + footer (site_chrome.py). Same on every page. */
+header.sc{display:flex;align-items:center;justify-content:space-between;padding:18px 0;margin:0;line-height:1.5;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header.sc .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+header.sc .brand img.shield{height:52px;width:auto} header.sc .brand img.word{height:28px;width:auto}
+header.sc nav{display:flex;align-items:center;gap:26px}
+header.sc nav a{color:#e6edf3;text-decoration:none;font-size:15.5px;font-weight:500;transition:color .15s}
+header.sc nav a.nl:hover{color:#c8a030}
+header.sc nav a.nl.cur{color:#c8a030;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header.sc nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405;font-weight:600;padding:9px 16px;border-radius:7px;border:0;margin:0;text-align:center}
+.sc-pills{display:none}
+@media (max-width:760px){
+ header.sc{padding:12px 0}
+ header.sc .brand{gap:8px} header.sc .brand img.shield{height:36px} header.sc .brand img.word{height:18px}
+ header.sc nav{gap:8px} header.sc nav a.nl{display:none}
+ header.sc nav a.cta{padding:9px 16px;font-size:14px}
+ .sc-pills{display:flex;gap:8px;margin:2px 0 4px;line-height:1.5}
+ .sc-pills a{flex:1;text-align:center;color:#e6edf3;text-decoration:none;font-size:14px;padding:7px 8px;border:1px solid #30363d;border-radius:999px}
+ .sc-pills a.cur{color:#c8a030;border-color:rgba(200,160,48,.6)}
+}
+@media screen{
+ footer.sc{border-top:1px solid #30363d;margin:56px 0 0;padding:24px 0 40px;color:#8b949e;font-size:14px;text-align:left;line-height:1.5}
+}
+@media screen and (max-width:760px){
+ footer.sc{border-top:none;margin-top:8px;padding:4px 0 6px;font-size:11px;text-align:center}
+}
+.printmode .sc-pills{display:none}
+</style>
+</head><body><div class="wrap">
+<header class="sc"><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
+<nav><a class="nl" href="index.html">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html">Contact me</a></nav></header>
+<div class="pills sc-pills"><a href="index.html">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
 <section class="hero"><div class="k">AI in your SDLC</div><h1>Use AI safely to build</h1><p class="intro">AI coding tools your team can trust: guardrails in every repo, security review before every merge, and your code goes only to the AI services you approve. Here it is, working.</p></section>
 <section class="grp" id="review-and-guardrails"><h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3H8.5"/></svg>Review and guardrails <a class="anchor" href="#review-and-guardrails" title="Link to this section">🔗</a></h2><p class="gd">AI that checks the work before it merges, and starts every project on a safe footing.</p><div class="grid n2"><article class="pc"><div class="head"><div><h3>Autonomous Code Reviewer (Auth0 + MCP)</h3></div><button class="tog" onclick="this.closest('.pc').classList.toggle('open')" title="Details"><img src="PhalanxAI-Security-LLC.png" alt=""><span>Details</span></button></div>
   <p class="q">How do you catch hardcoded secrets or injection vulnerabilities before merge using an agent with its own verified cryptographic identity?</p><p class="punch">Autonomous AI agent with zero standing privileges. Every PR reviewed under a verified, ephemeral machine identity — fails closed, every time.</p>
@@ -149,5 +177,5 @@
   <p class="q">Your AI agent&#x27;s IAM permissions and security posture were reviewed once, at launch — how would you know if they&#x27;ve silently drifted since?</p><p class="punch">A compiled C++ CLI that scans for exactly the drift that matters — leaked secrets, over-privileged IAM, unbounded token cost — across local source AND five live IdP/cloud APIs, gated by a credential scope diff that refuses to even run against a credential broader than documented. Full flag reference via --help.</p>
   <div class="more"><details class="b"><summary>8 Checks, 5 Categories, Zero Guesswork</summary><div>Secrets/CVE hygiene, IAM permissions drift, egress/token-lifecycle anomalies, agent execution scope, prompt injection risk. Every finding cites the exact file/line or live API call that triggered it — never a vague &quot;looks risky.&quot;</div></details><details class="b"><summary>No Surprise on a Large Token Bill</summary><div>The Unbounded Loop Check flags any LLM API call with no max_tokens-equivalent parameter or token-budget check nearby, and any retry loop with no bounded count or backoff ceiling — the exact pattern behind a runaway agent quietly burning through a token budget with nobody watching, caught before it ever reaches production.</div></details><details class="b"><summary>One Compiled Binary, Three Platforms — Zero Runtime Dependencies</summary><div>Native macOS, Linux, and Windows builds. No Python, no Node, no Docker required to run it — copy the binary, point it at a source dir or a cloud/IdP credential, get a report.</div></details><details class="b"><summary>5 Live Providers, Each Gated Before a Single Check Runs</summary><div>AWS, GCP, Okta, Auth0, Entra ID. A credential scope gate diffs what&#x27;s actually granted against a documented least-privilege shape first — wildcard, write-verb, or unlisted action all refuse identically, before any check touches the account.</div></details><details class="b"><summary>Credential Broader Than Documented? It Refuses to Run.</summary><div>Not a warning — a hard stop. The scope gate is a directly testable claim: hand it a deliberately over-broad credential and watch it refuse, on all 5 providers, every time.</div></details><details class="b"><summary>Silent Refresh Check — the Drift Class Most Scanners Miss</summary><div>Catches a refresh_token grant with no absolute lifetime cap — meaning an IT-revoked user&#x27;s agent can keep silently re-authenticating long after the human&#x27;s own access was pulled.</div></details><details class="b"><summary>Run-Gated by a Self-Signed License Token</summary><div>Ed25519 JWT, fully offline-verified against a public key embedded in the binary — full checklist, no cached state, re-verified on every single invocation.</div></details><details class="b"><summary>Every Outbound Call, Independently Observable</summary><div>[NET] &lt;timestamp&gt; &lt;host&gt; (&lt;purpose&gt;) -&gt; &lt;status&gt; streams live to stdout the instant it happens, and lands in the report too — the same &quot;prove it, don&#x27;t claim it&quot; posture as the scope gate.</div></details><div class="pl"><div class="plh">Core tech</div><div class="tags"><span>C++17</span><span>CMake</span><span>vcpkg</span><span>OpenSSL</span><span>AWS SDK for C++</span><span>google-cloud-cpp</span><span>jwt-cpp</span><span>nlohmann/json</span><span>yaml-cpp</span><span>cpr (libcurl)</span><span>libharu</span><span>Ed25519</span><span>RFC 9449 (DPoP)</span><span>RFC 7523 (private_key_jwt)</span><span>Docker</span><span>GitHub Actions</span></div></div><div class="pl"><div class="plh">Compliance mapped</div><div class="tags comp"><span>NIST 800-207</span><span>Zero Trust</span><span>SOC 2</span><span>ISO/IEC 42001</span><span>OWASP A01 / A02 / A05 / A06 / A07 / A08 / A09</span><span>OWASP LLM01 / LLM02 / LLM06 / LLM10</span><span>Fail-Closed by Design</span></div></div></div>
   <div class="xl"><a href="sentinel-drift-sample-report.pdf">📄 Sample report</a></div><div class="acts"><span></span><a class="inq" href="mailto:founder@phalanxaisec.com?subject=Inquiry%3A%20Sentinel%20Agent%20Drift%20Scanner">Inquire</a></div></article></div></section>
-<footer>© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
+<footer class="sc">© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
 </div></body></html>
