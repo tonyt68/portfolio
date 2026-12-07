@@ -144,7 +144,7 @@
  .sec-d summary h2{margin:0} .sec-d summary::after{content:"›";color:var(--gold);font-size:22px;margin-left:10px;transition:transform .2s} .sec-d[open] summary::after{transform:rotate(90deg)}
  details.b.sec-d{border-top:0;padding:0} .sec-d .plain{margin-top:12px}
  .terms{margin-top:40px;color:var(--muted);font-size:13.5px} .terms b{color:var(--text)}
- .printmode header,.printmode .pills,.printmode .printbtn{display:none}
+ .printmode header,.printmode .pills,.printmode .printbtn,.printmode .printwrap{display:none}
  .proof{color:#c9d1d9;font-size:15px;margin:-8px 0 20px;max-width:900px} .proof b{color:var(--gold)}
  .plugsub{color:var(--muted);font-size:15px;margin:-6px 0 14px}
  .facts{color:var(--muted);font-size:14px;margin:0 0 20px}
@@ -179,7 +179,7 @@
  @media print{
   html,body{background:#fff !important;color:#111 !important} body{font-size:10.5pt;line-height:1.38}
   .wrap{max-width:none;padding:0}
-  header,.pills,.ctas,.printbtn,#years,.anchor,.hint,.slider{display:none !important}
+  header,.pills,.ctas,.printbtn,.printwrap,#years,.anchor,.hint,.slider{display:none !important}
   .printonly{display:block !important}
   .who{margin:0 0 4px} .who img{width:58px;height:58px;border:1.5px solid #8a6a10} .who h1{font-size:20pt;color:#111}
   .who .t{color:#7a5a00;font-size:11.5pt} .who .co,.who .loc{color:#333;font-size:9.5pt}
@@ -226,12 +226,25 @@
   .timeline li{padding:0;min-width:0} .timeline li::before{display:none} .pin{padding:8px 0 8px} .pin h2{font-size:18px;margin-bottom:2px} .hint{margin:0 0 8px;font-size:12.5px}
   .tlb{display:block;box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:9px;padding:5px 2px;text-align:center} .tlb.on{border-color:var(--gold);background:rgba(200,160,48,.12)} .timeline .y{font-size:13.5px} .timeline .w{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wl{display:none} .ws{display:inline} .timeline .d{display:none} .detail{scroll-margin-top:150px} .glance{columns:1} table{display:block;overflow-x:auto;margin-left:0}
  }
+
+/* Readability pass (2026-12-06): softer body text, bright titles, open items on a card */
+@media screen{
+ h1,h2,h3,.qt,.pc h3,.plug b,details.b summary,.who h1{color:#F9FAFB}
+ .intro,.pitch,.punch,.plug span,details ul,details.b div,.ans{color:#D1D5DB;line-height:1.65}
+ details.b:not(.sec-d){transition:background .2s}
+ details.b:not(.sec-d)[open]{background:#14161D;border-radius:8px;padding:16px 20px;border-top-color:transparent;margin:6px 0}
+ details.b:not(.sec-d)[open] div{padding-left:16px}
+ .who + .proof{margin-top:16px}
+ .printlink{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:color .15s}
+ .printlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .printlink:hover,.printlink:focus-visible{color:var(--gold);outline:none}
+ details.qa[open]{background:#14161D;border-radius:8px;padding:0 20px 4px;border-top-color:transparent;margin:6px 0}
+}
 </style></head><body><div class="wrap">
 <header><a class="brand" href="index.html"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a>
-<nav><a class="nl" href="index.html">Home</a><a class="nl cur" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html"><span class="long">Talk to us</span><span class="short">Let&#8217;s talk</span></a></nav></header>
+<nav><a class="nl" href="index.html">Home</a><a class="nl cur" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><a class="cta" href="contact.html"><span class="long">Contact me</span><span class="short">Contact me</span></a></nav></header>
 <div class="pills"><a href="index.html">Home</a><a href="resume.html" class="cur">Experience</a><a href="faq.html">FAQ</a></div>
-<section class="who"><img src="TonyAI.png" alt=""><div><h1>Anthony James Trujillo</h1><div class="t">Principal Forward Deployed Engineer · Identity &amp; AI Security</div><div class="co">Founder, PhalanxAI Security LLC</div><div class="loc">Herriman, Utah · (435) 850-7078 · founder@phalanxaisec.com</div></div><a class="printbtn" href="resume.html?print=1" target="_blank" onclick="return !window.open(this.href,'_blank')" aria-label="Print resume" data-tip="Print resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><rect x="6" y="14" width="12" height="8"/><path d="M18 12.5h.01"/></svg></a></section>
-<p class="pitch">28 years building secure software. Now I embed with your team to secure the AI you ship and the AI you build with.</p>
+<section class="who"><img src="TonyAI.png" alt=""><div><h1>Anthony James Trujillo</h1><div class="t">Principal Forward Deployed Engineer · Identity &amp; AI Security</div><div class="co">Founder, PhalanxAI Security LLC</div><div class="loc">Herriman, Utah · (435) 850-7078 · founder@phalanxaisec.com<span class="printwrap"> · <a class="printlink" href="resume.html?print=1" target="_blank" onclick="return !window.open(this.href,'_blank')" aria-label="Print or save this resume as a PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><rect x="6" y="14" width="12" height="8"/><path d="M18 12.5h.01"/></svg>Print / Save PDF</a></span></div></div></section>
 <p class="proof"><b>Running code, not slides</b> · 20 working solutions with demos · IETF author · 100,000+ users secured · 13 years at Henry Schein One</p>
 
 <h2 class="lbl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg>How you plug me in</h2>

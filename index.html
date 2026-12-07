@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhalanxAI Security · Principal Forward Deployed Engineer, Identity & AI Security</title>
-<meta name="description" content="Safe AI for companies without a big-company security team. 28 years building secure software; now I embed with your team to secure the AI you ship and the AI you build with.">
+<meta name="description" content="Ship AI fast. Secure by design. 28 years building software, most of it in security. I build with AI every day, turn complex architectures into working code, and level up engineers along the way.">
 <meta property="og:title" content="PhalanxAI Security · Principal Forward Deployed Engineer, Identity & AI Security">
-<meta property="og:description" content="Safe AI for companies without a big-company security team. 28 years building secure software; now I embed with your team to secure the AI you ship and the AI you build with.">
+<meta property="og:description" content="Ship AI fast. Secure by design. 28 years building software, most of it in security. I build with AI every day, turn complex architectures into working code, and level up engineers along the way.">
 <meta property="og:image" content="https://phalanxaisec.com/TonyAI.png">
 <meta property="og:url" content="https://phalanxaisec.com/">
 <meta property="og:type" content="website">
@@ -20,10 +20,17 @@
   body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1a2030 0%,var(--bg) 60%);color:var(--text);
        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
   .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-  header{padding:22px 0}
-  .brand{display:flex;align-items:center;gap:12px}
+  html{scroll-behavior:smooth}
+  header{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  nav{display:flex;align-items:center;gap:26px} nav a{color:var(--text);text-decoration:none;font-size:15.5px;font-weight:500;transition:color .15s}
+  nav a.nl:hover{color:var(--gold)}
+  nav a.nl.cur{color:var(--gold);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+  nav a.cta{background:linear-gradient(180deg,#d8b346,#a8842a);color:#1a1405;font-weight:600;padding:9px 16px;border-radius:7px;border:0;margin:0;text-align:center}
+  @media (max-width:900px) and (min-width:761px){.brand img.shield{height:56px}.brand img.word{height:30px} nav{gap:18px}}
+  .pills{display:none}
   .brand{gap:18px}.brand img.shield{height:84px}.brand img.word{height:46px}
-  .hero{padding:56px 0 80px}
+  .hero{padding:24px 0 40px}
   .eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600}
   h1{font-size:54px;line-height:1.12;margin:16px 0 24px;font-weight:700;max-width:860px;letter-spacing:-.01em}
   .sub{font-size:21px;color:#d0d7de;max-width:700px;margin:0 0 20px}
@@ -31,7 +38,8 @@
        font-size:19px;line-height:1.45;margin:0 0 36px;padding:14px 20px;border-left:3px solid var(--gold);background:rgba(200,160,48,.07);border-radius:0 10px 10px 0;max-width:max-content}
   .tag b{display:block;color:var(--gold);font-weight:700;white-space:nowrap}
   .tag svg{flex:none}
-  .tag .gold{color:var(--gold);font-weight:700}
+  .tag .gold{color:var(--gold-soft);font-weight:400}
+  .tag{max-width:700px}
   .btns{display:flex;gap:14px;flex-wrap:wrap}
   .proof{font-size:15px;color:#9aa4ae;margin:-6px 0 24px;letter-spacing:.2px}
   .proof a{color:#d0d7de;text-decoration:none;border-bottom:1px dotted rgba(200,160,48,.6)}
@@ -91,14 +99,26 @@
   .choice .q{font-weight:700;font-size:18px;margin-bottom:6px}
   .choice p{color:#b1bac4;font-size:15px;margin:0 0 20px;min-height:46px}
   .choice .btn{display:inline-block}
+  .intro{display:flex;gap:28px;align-items:center;max-width:1000px;margin:18px 0 64px}
+  .intro .lead{font-size:36px;line-height:1.22;margin:0;font-weight:700;letter-spacing:-.01em;color:var(--text);text-wrap:pretty}
+  .intro img{width:112px;height:112px;border-radius:50%;border:2px solid var(--gold);flex:none}
+  .intro p{margin:0;font-size:20px;line-height:1.45;color:#d0d7de}
+  .intro .who{color:var(--muted);font-size:15px;margin-top:12px}
+  .close{text-align:center;padding:24px 0 48px}
+  .close q{display:block;font-family:Georgia,serif;font-style:italic;font-size:24px;line-height:1.45;color:var(--gold-soft);max-width:760px;margin:0 auto 28px;quotes:"\201C" "\201D";text-wrap:balance}
+  .close .btns{justify-content:flex-start;padding-left:140px}
   footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
   .eyebrow .short{display:none}
   h1,.sub{text-wrap:balance}
   @media (max-width:760px){
     .wrap{padding:0 18px}
-    .qr-btn{display:block;position:absolute;right:0;top:12px}
-    header{padding:8px 0 0}
-    .brand{justify-content:center;gap:10px}
+    .qr-btn{display:block}
+    header{padding:10px 0 0}
+    nav{gap:8px} nav .nl{display:none} nav a.cta{padding:8px 14px;font-size:14px}
+    .pills{display:flex;gap:8px;margin:8px 0 4px}
+    .pills a{flex:1;text-align:center;color:var(--text);text-decoration:none;font-size:14px;padding:7px 8px;border:1px solid var(--line);border-radius:999px}
+    .pills a.cur{color:var(--gold);border-color:rgba(200,160,48,.6)}
+    .brand{gap:10px}
     .brand img.shield{height:38px}.brand img.word{height:19px}
     .hero{padding:6px 0 6px;text-align:center}
     .eyebrow{font-size:10.5px;letter-spacing:.16em}
@@ -124,35 +144,41 @@
     .why img{width:44px;height:44px;border-width:1.5px}
     .why q{font-size:13.5px;line-height:1.35}
     .why .who{font-size:11px;margin-top:4px}
+    .intro{gap:12px;text-align:left;margin:0 0 10px}
+    .intro img{width:44px;height:44px;border-width:1.5px}
+    .intro p{font-size:13.5px;line-height:1.35}
+    .intro{margin:6px 0 10px}
+    .intro .lead{font-size:16px;line-height:1.3;margin:0;text-align:left}
+    .close .btns{padding-left:0}
+    .intro .who{font-size:11px;margin-top:3px}
+    .close{padding:8px 0 6px}
+    .close q{font-size:14px;margin:0 auto 10px}
     footer{text-align:center;font-size:11px;padding:4px 0 6px;border-top:none}
   }
 
 </style></head><body>
 <div class="wrap">
-  <header><button class="qr-btn" type="button" aria-label="Show my QR code" onclick="document.getElementById('qr-dlg').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg></button><div class="brand"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></div></header>
+  <header><a class="brand" href="#" aria-label="PhalanxAI Security, back to top"><img class="shield" src="PhalanxAI-Security-LLC.png" alt=""><img class="word" src="phalanx-name-gold.png" alt="PhalanxAI Security"></a><nav><a class="nl cur" href="#">Home</a><a class="nl" href="resume.html">Experience</a><a class="nl" href="faq.html">FAQ</a><button class="qr-btn" type="button" aria-label="Show my QR code" onclick="document.getElementById('qr-dlg').showModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg></button><a class="cta" href="contact.html">Contact me</a></nav></header>
+<div class="pills"><a href="#" class="cur">Home</a><a href="resume.html">Experience</a><a href="faq.html">FAQ</a></div>
 
   <section class="hero">
     <div class="eyebrow"><span class="long">Principal Forward Deployed Engineer · Identity &amp; AI Security</span><span class="short">Principal FDE · Identity &amp; AI Security</span></div>
-    <h1>Safe AI for companies without a big&#8209;company security team.</h1>
-    <p class="sub">28 years building secure software. Now I embed with your team to secure the AI you ship and the AI you build with.</p>
-    <p class="proof"><a href="resume.html">Named inventor, US patent</a><span class="sep">·</span><a href="identity.html#agent-to-agent-trust">Author, IETF Internet-Draft</a><span class="sep">·</span><a href="ai-in-products.html">Working demos</a></p>
-    <p class="tag"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c8a030" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="gold">Your code, your data and your keys stay under your control.</span></p>
-    <div class="btns"><a class="btn primary" href="contact.html">Talk to us</a><a class="btn ghost" href="faq.html">FAQ</a><a class="btn ghost" href="resume.html">Experience</a><span class="more-links">or see my <a href="resume.html">Experience</a> · <a href="faq.html">FAQ</a></span></div>
+    <h1>Ship AI fast. Secure by design.</h1>
   </section>
 
-  <h2 id="areas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>How I help</h2>
+  <h2 id="areas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>What I build &amp; ship</h2>
   <div class="help">
-    <a class="card" href="ai-in-products.html"><span class="k">FDE · AI in your products</span><h3>Secure the AI you ship</h3><p>Agents and AI features get identity on every call, least privilege, human approval where it matters, and a full audit trail.</p><span class="more">See the work →</span></a>
-    <a class="card" href="ai-in-sdlc.html"><span class="k">FDE · AI in your SDLC</span><h3>Use AI safely to build</h3><p>AI coding tools your team can trust: guardrails in every repo, security review before every merge, and your code goes only to the AI services you approve.</p><span class="more">See the work →</span></a>
+    <a class="card" href="ai-in-products.html"><span class="k">AI in your products</span><h3>Secure the AI you ship</h3><p>Agents and AI features get identity on every call, least privilege, human approval where it matters, and a full audit trail.</p><span class="more">See the work →</span></a>
+    <a class="card" href="ai-in-sdlc.html"><span class="k">AI in your SDLC</span><h3>Use AI safely to build</h3><p>AI coding tools your team can trust: guardrails in every repo, security review before every merge, and your code goes only to the AI services you approve.</p><span class="more">See the work →</span></a>
     <a class="card" href="identity.html"><span class="k">Identity</span><h3>Identity for people and agents</h3>
-      <p><span class="lbl">People:</span> SSO (SAML, OIDC), MFA and security keys, federation.</p>
+      <p><span class="lbl">People:</span> SSO (SAML, OIDC), MFA, hardware security keys, and federation.</p>
       <p><span class="lbl">Agents and services:</span> on-behalf-of token exchange, mTLS, short-lived credentials, least-privilege scopes.</p><span class="more">See the work →</span></a>
   </div>
 
-  <div class="why">
+  <div class="intro">
     <img src="TonyAI.png" alt="Tony Trujillo">
-    <div><q>If only the big companies can use AI safely, only the big companies will use AI. I build the guardrails so everyone else can too.</q>
-    <div class="who">Tony Trujillo, Founder, PhalanxAI Security</div></div>
+    <div><p class="lead">28 years building software, most of it in security. I&nbsp;build with AI every day, turn complex architectures into working code, and level up engineers along the way.</p>
+    <div class="who">Tony Trujillo · Principal Engineer &amp; Founder, PhalanxAI Security</div></div>
   </div>
 
   <footer>© 2026 PhalanxAI Security LLC. All rights reserved.</footer>
